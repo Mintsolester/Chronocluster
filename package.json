@@ -1,0 +1,35 @@
+{
+  "name": "chronocluster",
+  "displayName": "ChronoCluster Live",
+  "version": "0.1.0",
+  "description": "A real-time spatial map of your browser's tab constellation.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "d3-force": "^3.0.0",
+    "dexie": "^4.0.8",
+    "dexie-react-hooks": "^1.1.7",
+    "pixi-viewport": "^6.0.2",
+    "pixi.js": "^8.2.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.0.0-beta.26",
+    "@ianvs/prettier-plugin-sort-imports": "^4.3.1",
+    "@types/chrome": "^0.0.268",
+    "@types/d3-force": "^3.0.10",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2"
+  }
+}

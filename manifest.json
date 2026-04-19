@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "ChronoCluster Live",
+  "version": "0.1.0",
+  "description": "A real-time spatial map of your browser's tab constellation.",
+  "permissions": ["tabs", "webNavigation", "storage"],
+  "background": {
+    "service_worker": "src/background.ts",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open ChronoCluster"
+  },
+  "icons": {
+    "16": "icons/icon.png",
+    "48": "icons/icon.png",
+    "128": "icons/icon.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["index.html", "assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+import { crx } from "@crxjs/vite-plugin"
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
+
+import manifest from "./manifest.json"
+
+export default defineConfig({
+  plugins: [react(), crx({ manifest })],
+  build: {
+    rollupOptions: {
+      input: {
+        index: "index.html"
+      }
+    },
+    target: "esnext"
+  },
+  worker: {
+    format: "es"
+  },
+  server: {
+    port: 5173,
+    strictPort: true,
+    hmr: {
+      port: 5173
+    }
+  }
+})
