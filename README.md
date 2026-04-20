@@ -17,9 +17,30 @@
 
 *A Chrome extension that turns every tab you open into a star, every link you follow into a thread of light, and your whole browsing session into a tiny universe drifting quietly in the corner of your screen.*
 
+[![CI](https://github.com/Mintsolester/Chronocluster/actions/workflows/ci.yml/badge.svg)](https://github.com/Mintsolester/Chronocluster/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Manifest V3](https://img.shields.io/badge/Chrome-MV3-4285F4?logo=googlechrome&logoColor=white)](./manifest.json)
+
 </div>
 
 ---
+
+## Install
+
+**From the Chrome Web Store:** *coming soon* — listing is pending review.
+
+**From source (for now):**
+
+```bash
+git clone https://github.com/Mintsolester/Chronocluster.git
+cd Chronocluster
+npm ci
+npm run build
+```
+
+Then in Chrome: `chrome://extensions` → toggle **Developer mode** → **Load unpacked** → point at `dist/`.
+
+Click the ChronoCluster icon in your toolbar. A full tab opens. Start browsing. Watch your constellation bloom. ✨
 
 ## What is this, exactly?
 
@@ -46,17 +67,9 @@ Because tab bars are a lie. They pretend your browsing is linear — it isn't. Y
 -   💾 **100% local** — all data lives in IndexedDB on your machine. No telemetry, no server, no "we value your privacy" banner because there's nothing to value
 -   ⚡ **Handles 2000+ nodes** — automatic level-of-detail kicks in when things get galactic
 
-## Quick start
+## Privacy
 
-```bash
-cd omnibranch
-npm ci
-npm run build
-```
-
-Then in Chrome: `chrome://extensions` → **Developer mode** → **Load unpacked** → point at `omnibranch/dist/`.
-
-Click the ChronoCluster icon in your toolbar. A full tab opens. Start browsing. Watch your constellation bloom. ✨
+ChronoCluster runs **entirely on your machine**. There are no network calls, no analytics, no third parties. Full details in [PRIVACY.md](./PRIVACY.md).
 
 ## Under the hood
 
@@ -70,13 +83,26 @@ Three contexts, strictly separated:
 
 Positions stream from worker → page as transferable `Float32Array` every ~16 ms. Dexie `useLiveQuery` diffs the graph and forwards only deltas. Domain gravity places new clusters on a golden-angle spiral so your favourite sites never land on top of each other.
 
-More detail in [MANUAL.md](MANUAL.md) and [SHIPPING.md](SHIPPING.md).
+More detail in [MANUAL.md](./MANUAL.md) and [SHIPPING.md](./SHIPPING.md).
 
-## Project status
+## Contributing
 
-Early but real. The rendering is smooth, the physics feel nice, the edges tell the truth. The manifest declares only what it needs. The Chrome Web Store listing is on deck.
+PRs welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the short version, and open an issue first for anything non-trivial.
 
-If you want to poke at it: clone, `npm ci`, break something interesting, open a PR. I'll probably notice. ·˚  ✦
+## Automated Chrome Web Store releases (maintainer only)
+
+The workflow at [`.github/workflows/submit.yml`](./.github/workflows/submit.yml) uses [`PlasmoHQ/bpp`](https://github.com/PlasmoHQ/bpp). To enable, add these GitHub repo secrets:
+
+- `CHROME_EXT_ID`
+- `CHROME_CLIENT_ID`
+- `CHROME_CLIENT_SECRET`
+- `CHROME_REFRESH_TOKEN`
+
+Trigger manually via `workflow_dispatch`. See [SHIPPING.md](./SHIPPING.md) for full submission details.
+
+## License
+
+[MIT](./LICENSE) © Mintsolester
 
 ---
 

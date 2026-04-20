@@ -5,6 +5,26 @@
   "description": "A real-time spatial map of your browser's tab constellation.",
   "private": true,
   "type": "module",
+  "author": "Mintsolester",
+  "license": "MIT",
+  "homepage": "https://github.com/Mintsolester/Chronocluster",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mintsolester/Chronocluster.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mintsolester/Chronocluster/issues"
+  },
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "visualization",
+    "tabs",
+    "graph",
+    "pixi",
+    "d3-force",
+    "productivity"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

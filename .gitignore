@@ -38,3 +38,14 @@ keys.json
 
 # typescript
 .tsbuildinfo
+
+# release artifacts
+*.zip
+
+# editor / OS
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo

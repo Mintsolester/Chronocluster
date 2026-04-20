@@ -15,12 +15,13 @@ This document is both an **end-user operational guide** (how to use the extensio
 ### First build
 
 ```bash
-cd "A:/MintysDust _V2/omnibranch"
+git clone https://github.com/Mintsolester/Chronocluster.git
+cd Chronocluster
 npm install          # ~30s, pulls Vite, Pixi, d3-force, Dexie, CRXJS
 npm run build        # ~6s, type-checks then emits dist/
 ```
 
-After the build, `omnibranch/dist/` contains the loadable extension:
+After the build, `dist/` contains the loadable extension:
 
 - `manifest.json`
 - `service-worker-loader.js` (CRXJS shim → `assets/background.ts-*.js`)
@@ -33,7 +34,7 @@ After the build, `omnibranch/dist/` contains the loadable extension:
 1. Visit `chrome://extensions`.
 2. Toggle **Developer mode** on (top right).
 3. Click **Load unpacked**.
-4. Select `A:/MintysDust _V2/omnibranch/dist/`.
+4. Select the `dist/` folder inside your clone.
 5. You should see **ChronoCluster Live** in the list with no red error badge and the default icon visible in the Chrome toolbar.
 
 ### Live dev mode (optional)
@@ -228,7 +229,7 @@ console.log(db);
 
 ## Part 6 — Architecture Cheatsheet
 
-The full architectural contract lives in `CLAUDE.md` at the workspace root. Quick reference:
+Quick architectural reference:
 
 | Context | File | Allowed to touch | Forbidden |
 |---|---|---|---|

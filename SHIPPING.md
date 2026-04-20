@@ -10,7 +10,7 @@ End-to-end checklist for packaging and publishing the MV3 build.
 
 ## 2. Pre-flight code checks
 
-Run from `omnibranch/`:
+Run from the repo root:
 
 ```bash
 npm ci
@@ -27,7 +27,7 @@ The build emits `dist/`. Sanity-check it:
 
 ## 3. Bump the version
 
-Edit `omnibranch/manifest.json` (or `package.json` if you wire it through) and bump `"version"` using dotted integers, e.g. `1.0.0 → 1.0.1`. Chrome rejects re-uploads of the same version string.
+Edit `manifest.json` (and keep `package.json` in sync) and bump `"version"` using dotted integers, e.g. `1.0.0 → 1.0.1`. Chrome rejects re-uploads of the same version string.
 
 ```bash
 git commit -am "Release v1.0.1"
@@ -39,7 +39,7 @@ git tag v1.0.1
 Chrome Web Store accepts a zip of the **contents** of `dist/` (not a zip *containing* the `dist` folder).
 
 ```bash
-cd omnibranch/dist
+cd dist
 # macOS / Linux
 zip -r ../chronocluster-v1.0.1.zip .
 # Windows PowerShell
